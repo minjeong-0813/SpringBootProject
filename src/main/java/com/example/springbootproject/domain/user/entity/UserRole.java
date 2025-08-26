@@ -14,4 +14,5 @@ public enum UserRole {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("역할 값이 잘못되었습니다."));
     }
+
 }

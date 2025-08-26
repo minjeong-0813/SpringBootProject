@@ -7,6 +7,9 @@ import lombok.Getter;
 @Entity
 @Table(name = "users")
 public class UserEntity {
+    public UserEntity() {
+
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,5 +22,12 @@ public class UserEntity {
     // 권한 부여.. userRole -> user인지 Admin인지
     @Enumerated(EnumType.STRING)
     private UserRole userRole;
+
+    public UserEntity(String username, String password, UserRole userRole) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.userRole = userRole;
+    }
 
 }

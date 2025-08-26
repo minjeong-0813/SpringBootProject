@@ -19,7 +19,7 @@ public class UserController {
 
     private final UserService userService;
 
-    @PostMapping
+    @PostMapping("/register")
     public ResponseEntity<ResponseDto> register(@RequestBody RequestDto requestDto) {
        // 응답 DTO, 요청 DTO
         return ResponseEntity.ok(userService.register(requestDto));
