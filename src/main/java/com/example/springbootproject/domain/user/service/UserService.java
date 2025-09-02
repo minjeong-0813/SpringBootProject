@@ -2,6 +2,7 @@ package com.example.springbootproject.domain.user.service;
 
 import com.example.springbootproject.domain.user.dto.RequestDto;
 import com.example.springbootproject.domain.user.dto.ResponseDto;
+import com.example.springbootproject.domain.user.dto.loginRequestDto;
 import com.example.springbootproject.domain.user.entity.UserEntity;
 import com.example.springbootproject.domain.user.entity.UserRole;
 import com.example.springbootproject.domain.user.repository.UserRepository;
@@ -43,5 +44,17 @@ public class UserService {
                 userEntity.getUsername(),
                 userEntity.getUserRole()
         );
+    }
+
+
+    public UserEntity login(loginRequestDto requestDto) {
+        UserEntity userEntity = userRepository.findByUsername(requestDto.getUsername())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        if(!passwordEncoder.matches(requestDto.getPassword(), userEntity.getPassword())){
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+
+        return userEntity;
     }
 }
